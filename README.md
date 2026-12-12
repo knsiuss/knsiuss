@@ -1,6 +1,8 @@
-# P. Kanisius Bagaskara
-
-**Systems & AI Engineer** · AphelionLabs · Jakarta, Indonesia
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+  <img alt="P. Kanisius Bagaskara — AphelionLabs" src="assets/banner.svg" width="100%" />
+</picture>
 
 Building LLM infrastructure, small-model verification gates, and low-level ML systems in **Rust**, **C++/CUDA**, and **Python**.
 
