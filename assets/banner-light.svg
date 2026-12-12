@@ -1,115 +1,259 @@
-<svg width="1200" height="260" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">P. Kanisius Bagaskara — AphelionLabs</title>
-  <desc id="desc">Minimalist animated 3D orbital header (light) for P. Kanisius Bagaskara.</desc>
+  <desc id="desc">Animated 3D solar system header (light) with natural planet colors, asteroid belt, and orbital depth for P. Kanisius Bagaskara.</desc>
 
   <defs>
-    <!-- 3D shaded core sphere -->
-    <radialGradient id="coreSphereLight" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#52525B"/>
-      <stop offset="55%" stop-color="#18181B"/>
-      <stop offset="100%" stop-color="#09090B"/>
+    <!-- Subtle warm solar wash on light canvas -->
+    <radialGradient id="spaceGlowLight" cx="73%" cy="51%" r="34%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.08"/>
+      <stop offset="55%" stop-color="#E4E4E7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Soft ambient depth shadow behind core -->
-    <radialGradient id="coreGlowLight" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#09090B" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    <!-- Realistic Sun photosphere & corona (calibrated for white bg) -->
+    <radialGradient id="sunCoronaLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.42"/>
+      <stop offset="40%" stop-color="#F97316" stop-opacity="0.16"/>
+      <stop offset="75%" stop-color="#EA580C" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunCoreLight" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="35%" stop-color="#FACC15"/>
+      <stop offset="70%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#C2410C"/>
     </radialGradient>
 
-    <!-- 3D shaded orbiting planet -->
-    <radialGradient id="planetSphereLight" cx="32%" cy="28%" r="70%">
-      <stop offset="0%" stop-color="#71717A"/>
-      <stop offset="60%" stop-color="#18181B"/>
-      <stop offset="100%" stop-color="#09090B"/>
+    <!-- Natural Planet 3D Shaded Gradients -->
+    <radialGradient id="mercuryGradL" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#D6D3D1"/>
+      <stop offset="55%" stop-color="#78716C"/>
+      <stop offset="100%" stop-color="#44403C"/>
+    </radialGradient>
+    <radialGradient id="venusGradL" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </radialGradient>
+    <radialGradient id="earthGradL" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="45%" stop-color="#2563EB"/>
+      <stop offset="80%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </radialGradient>
+    <radialGradient id="marsGradL" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="50%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </radialGradient>
+    <linearGradient id="jupiterBandsL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#92400E"/>
+      <stop offset="18%" stop-color="#FDE68A"/>
+      <stop offset="35%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#FEF3C7"/>
+      <stop offset="66%" stop-color="#B45309"/>
+      <stop offset="82%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <radialGradient id="planetShadeL" cx="30%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+    <radialGradient id="saturnGradL" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="52%" stop-color="#CA8A04"/>
+      <stop offset="100%" stop-color="#713F12"/>
+    </radialGradient>
+    <radialGradient id="uranusGradL" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="52%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#155E75"/>
+    </radialGradient>
+    <radialGradient id="neptuneGradL" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="50%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
     </radialGradient>
   </defs>
 
   <!-- Surface -->
-  <rect x="0.5" y="0.5" width="1199" height="259" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <rect x="0.5" y="0.5" width="1199" height="279" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <rect x="1" y="1" width="1198" height="278" rx="11.5" fill="url(#spaceGlowLight)"/>
 
   <!-- Subtle corner registration marks -->
-  <path d="M20 28V20H28M1180 28V20H1172M20 232V240H28M1180 232V240H1172" stroke="#D4D4D8" stroke-width="1"/>
+  <path d="M20 28V20H28M1180 28V20H1172M20 252V260H28M1180 252V260H1172" stroke="#D4D4D8" stroke-width="1"/>
 
   <!-- Left typography block -->
-  <text x="56" y="68" fill="#71717A" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="2.4">APHELIONLABS  ·  SYSTEMS &amp; AI</text>
-  <text x="56" y="128" fill="#09090B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="-0.8">P. Kanisius Bagaskara</text>
-  <text x="56" y="162" fill="#52525B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400">LLM Infrastructure · CUDA/C++ · Rust · Small-Model Verification</text>
+  <text x="52" y="76" fill="#71717A" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="2.4">APHELIONLABS  ·  SYSTEMS &amp; AI</text>
+  <text x="52" y="136" fill="#09090B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="600" letter-spacing="-0.8">P. Kanisius Bagaskara</text>
+  <text x="52" y="170" fill="#52525B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">LLM Infrastructure · CUDA/C++ · Rust · Small-Model Verification</text>
 
-  <line x1="56" y1="194" x2="540" y2="194" stroke="#E4E4E7" stroke-width="1"/>
-  <text x="56" y="220" fill="#71717A" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2">knsiuss  /  kanisius.dev  /  Jakarta, ID</text>
+  <line x1="52" y1="204" x2="476" y2="204" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="52" y="232" fill="#71717A" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2">knsiuss  /  kanisius.dev  /  Jakarta, ID</text>
 
-  <!-- Right 3D Animated Aphelion Orbital System -->
-  <g transform="translate(915, 132)">
-    <!-- Reference crosshair axes -->
-    <line x1="-156" y1="0" x2="210" y2="0" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="2 6"/>
-    <line x1="0" y1="-88" x2="0" y2="88" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="2 6"/>
+  <!-- Right 3D Animated Solar System -->
+  <g transform="translate(868, 142)">
+    <!-- Subtle astrometric crosshair -->
+    <line x1="-304" y1="0" x2="304" y2="0" stroke="#E4E4E7" stroke-width="0.8" stroke-dasharray="2 7"/>
+    <line x1="0" y1="-98" x2="0" y2="98" stroke="#E4E4E7" stroke-width="0.8" stroke-dasharray="2 7"/>
 
-    <!-- BACK LAYER: far arcs of both orbital planes -->
-    <g transform="rotate(24)">
-      <path d="M -88 0 A 88 26 0 0 1 88 0" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="3 5">
-        <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="7s" repeatCount="indefinite"/>
+    <!-- Tilted 3D Ecliptic Plane -->
+    <g transform="rotate(-9)">
+
+      <!-- ===== BACK LAYER ===== -->
+      <path d="M -292 0 A 292 78 0 0 1 292 0" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="1 6">
+        <animate attributeName="stroke-dashoffset" from="0" to="-42" dur="22s" repeatCount="indefinite"/>
       </path>
-    </g>
+      <path d="M -268 0 A 268 72 0 0 1 268 0" stroke="#E4E4E7" stroke-width="0.9"/>
+      <path d="M -234 0 A 234 63 0 0 1 234 0" stroke="#E4E4E7" stroke-width="0.9"/>
+      <path d="M -196 0 A 196 53 0 0 1 196 0" stroke="#D4D4D8" stroke-width="0.9" stroke-opacity="0.7"/>
+      <path d="M -150 0 A 150 40 0 0 1 150 0" stroke="#D4D4D8" stroke-width="0.9" stroke-opacity="0.75"/>
 
-    <g transform="rotate(-14)">
-      <!-- Far half of outer eccentric orbit -->
-      <path d="M -112 0 A 144 46 0 0 1 176 0" stroke="#D4D4D8" stroke-width="1"/>
-      <!-- Major axis from focus to aphelion -->
-      <line x1="0" y1="0" x2="176" y2="0" stroke="#E4E4E7" stroke-width="1"/>
-    </g>
-
-    <!-- CENTER LAYER: 3D shaded primary focus body -->
-    <circle cx="0" cy="0" r="34" fill="url(#coreGlowLight)"/>
-    <circle cx="0" cy="0" r="22" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="2 4">
-      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="36s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="0" cy="0" r="13" fill="url(#coreSphereLight)"/>
-
-    <!-- FRONT LAYER: near arcs + depth-scaled orbiting bodies -->
-    <!-- Secondary inner gyroscopic plane -->
-    <g transform="rotate(24)">
-      <path d="M 88 0 A 88 26 0 0 1 -88 0" stroke="#A1A1AA" stroke-width="1" stroke-dasharray="3 5">
-        <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="7s" repeatCount="indefinite"/>
+      <!-- Asteroid Belt back -->
+      <path d="M -124 0 A 124 33 0 0 1 124 0" stroke="#A1A1AA" stroke-width="1.1" stroke-dasharray="1.2 5.5 0.8 4.2" stroke-opacity="0.45">
+        <animate attributeName="stroke-dashoffset" from="0" to="-60" dur="18s" repeatCount="indefinite"/>
+      </path>
+      <path d="M -118 0 A 118 31.5 0 0 1 118 0" stroke="#71717A" stroke-width="1.3" stroke-dasharray="0.9 4.8 1.4 6.2" stroke-opacity="0.4">
+        <animate attributeName="stroke-dashoffset" from="0" to="-60" dur="15s" repeatCount="indefinite"/>
+      </path>
+      <path d="M -112 0 A 112 30 0 0 1 112 0" stroke="#A1A1AA" stroke-width="1" stroke-dasharray="1 6 0.8 3.8" stroke-opacity="0.38">
+        <animate attributeName="stroke-dashoffset" from="0" to="-60" dur="13s" repeatCount="indefinite"/>
       </path>
 
-      <!-- Inner orbiting node (passes back first, then front) -->
-      <circle r="2.6" fill="#3F3F46">
-        <animateMotion dur="11s" repeatCount="indefinite" path="M -88 0 A 88 26 0 0 1 88 0 A 88 26 0 0 1 -88 0"/>
-        <animate attributeName="r" values="2.5;1.5;2.5;3.8;2.5" keyTimes="0;0.25;0.5;0.75;1" dur="11s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.7;0.25;0.7;1;0.7" keyTimes="0;0.25;0.5;0.75;1" dur="11s" repeatCount="indefinite"/>
-      </circle>
-    </g>
+      <path d="M -94 0 A 94 25 0 0 1 94 0" stroke="#D4D4D8" stroke-width="0.85"/>
+      <path d="M -74 0 A 74 20 0 0 1 74 0" stroke="#D4D4D8" stroke-width="0.85"/>
+      <path d="M -54 0 A 54 14.5 0 0 1 54 0" stroke="#D4D4D8" stroke-width="0.8"/>
+      <path d="M -37 0 A 37 10 0 0 1 37 0" stroke="#D4D4D8" stroke-width="0.8"/>
 
-    <!-- Primary Aphelion eccentric orbital plane -->
-    <g transform="rotate(-14)">
-      <!-- Near half of outer eccentric orbit -->
-      <path d="M 176 0 A 144 46 0 0 1 -112 0" stroke="#71717A" stroke-width="1.1"/>
+      <!-- ===== CENTER: THE SUN ===== -->
+      <g>
+        <circle cx="0" cy="0" r="46" fill="url(#sunCoronaLight)">
+          <animate attributeName="r" values="44;50;44" dur="5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.85;1;0.85" dur="5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="24" fill="#F59E0B" fill-opacity="0.14"/>
+        <circle cx="0" cy="0" r="19" fill="url(#sunCoreLight)"/>
+        <circle cx="0" cy="0" r="19.5" stroke="#D97706" stroke-opacity="0.3" stroke-width="1"/>
+      </g>
 
-      <!-- Perihelion reference dot -->
-      <circle cx="-112" cy="0" r="2" fill="#A1A1AA"/>
+      <!-- ===== FRONT LAYER ===== -->
+      <path d="M 37 0 A 37 10 0 0 1 -37 0" stroke="#A1A1AA" stroke-width="0.85"/>
+      <path d="M 54 0 A 54 14.5 0 0 1 -54 0" stroke="#A1A1AA" stroke-width="0.9"/>
+      <path d="M 74 0 A 74 20 0 0 1 -74 0" stroke="#A1A1AA" stroke-width="0.95"/>
+      <path d="M 94 0 A 94 25 0 0 1 -94 0" stroke="#A1A1AA" stroke-width="0.9"/>
 
-      <!-- Aphelion marker reticle with subtle pulse -->
-      <circle cx="176" cy="0" r="10" stroke="#A1A1AA" stroke-width="1">
-        <animate attributeName="r" values="9;13;9" dur="4s" repeatCount="indefinite"/>
+      <!-- Asteroid Belt front -->
+      <path d="M 112 0 A 112 30 0 0 1 -112 0" stroke="#71717A" stroke-width="1.1" stroke-dasharray="1 6 0.8 3.8" stroke-opacity="0.55">
+        <animate attributeName="stroke-dashoffset" from="0" to="-60" dur="13s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 118 0 A 118 31.5 0 0 1 -118 0" stroke="#52525B" stroke-width="1.4" stroke-dasharray="0.9 4.8 1.4 6.2" stroke-opacity="0.65">
+        <animate attributeName="stroke-dashoffset" from="0" to="-60" dur="15s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 124 0 A 124 33 0 0 1 -124 0" stroke="#71717A" stroke-width="1.1" stroke-dasharray="1.2 5.5 0.8 4.2" stroke-opacity="0.52">
+        <animate attributeName="stroke-dashoffset" from="0" to="-60" dur="18s" repeatCount="indefinite"/>
+      </path>
+
+      <path d="M 150 0 A 150 40 0 0 1 -150 0" stroke="#A1A1AA" stroke-width="0.95"/>
+      <path d="M 196 0 A 196 53 0 0 1 -196 0" stroke="#A1A1AA" stroke-width="0.95"/>
+      <path d="M 234 0 A 234 63 0 0 1 -234 0" stroke="#D4D4D8" stroke-width="0.9"/>
+      <path d="M 268 0 A 268 72 0 0 1 -268 0" stroke="#D4D4D8" stroke-width="0.9"/>
+      <path d="M 292 0 A 292 78 0 0 1 -292 0" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="1 6">
+        <animate attributeName="stroke-dashoffset" from="0" to="-42" dur="22s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Aphelion marker on outer boundary -->
+      <circle cx="292" cy="0" r="6" stroke="#A1A1AA" stroke-width="0.9">
+        <animate attributeName="r" values="5;8;5" dur="4s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.7;0.2;0.7" dur="4s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="176" cy="0" r="2.2" fill="#52525B"/>
+      <circle cx="292" cy="0" r="1.8" fill="#52525B"/>
 
-      <!-- Primary orbiting planet with 3D depth scaling (front first, then back) -->
+      <!-- ===== ANIMATED PLANETS ===== -->
+
+      <!-- 1. Mercury -->
+      <circle r="2.2" fill="url(#mercuryGradL)">
+        <animateMotion dur="7s" begin="-1.5s" repeatCount="indefinite" path="M 37 0 A 37 10 0 0 1 -37 0 A 37 10 0 0 1 37 0"/>
+        <animate attributeName="r" values="2.2;2.7;2.2;1.6;2.2" keyTimes="0;0.25;0.5;0.75;1" dur="7s" begin="-1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.92;1;0.92;0.5;0.92" keyTimes="0;0.25;0.5;0.75;1" dur="7s" begin="-1.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- 2. Venus -->
+      <circle r="3.4" fill="url(#venusGradL)">
+        <animateMotion dur="11s" begin="-6.2s" repeatCount="indefinite" path="M 54 0 A 54 14.5 0 0 1 -54 0 A 54 14.5 0 0 1 54 0"/>
+        <animate attributeName="r" values="3.4;4.2;3.4;2.5;3.4" keyTimes="0;0.25;0.5;0.75;1" dur="11s" begin="-6.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.92;1;0.92;0.5;0.92" keyTimes="0;0.25;0.5;0.75;1" dur="11s" begin="-6.2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- 3. Earth + Moon -->
       <g>
-        <animateMotion dur="16s" repeatCount="indefinite" path="M 176 0 A 144 46 0 0 1 -112 0 A 144 46 0 0 1 176 0"/>
-        <circle r="10" stroke="#09090B" stroke-width="0.8" fill="none">
-          <animate attributeName="r" values="9;13;9;5.5;9" keyTimes="0;0.25;0.5;0.75;1" dur="16s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.25;0.4;0.2;0.08;0.25" keyTimes="0;0.25;0.5;0.75;1" dur="16s" repeatCount="indefinite"/>
+        <animateMotion dur="15s" begin="-3.2s" repeatCount="indefinite" path="M 74 0 A 74 20 0 0 1 -74 0 A 74 20 0 0 1 74 0"/>
+        <circle r="4.1" fill="url(#earthGradL)">
+          <animate attributeName="r" values="4.1;5.0;4.1;3.0;4.1" keyTimes="0;0.25;0.5;0.75;1" dur="15s" begin="-3.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.95;1;0.95;0.55;0.95" keyTimes="0;0.25;0.5;0.75;1" dur="15s" begin="-3.2s" repeatCount="indefinite"/>
         </circle>
-        <circle r="4.5" fill="url(#planetSphereLight)">
-          <animate attributeName="r" values="4.4;6.5;4.4;2.6;4.4" keyTimes="0;0.25;0.5;0.75;1" dur="16s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.92;1;0.85;0.35;0.92" keyTimes="0;0.25;0.5;0.75;1" dur="16s" repeatCount="indefinite"/>
+        <circle r="1.2" fill="#71717A">
+          <animateMotion dur="2.8s" repeatCount="indefinite" path="M 7 0 A 7 2.5 0 0 1 -7 0 A 7 2.5 0 0 1 7 0"/>
         </circle>
       </g>
+
+      <!-- 4. Mars -->
+      <circle r="3.0" fill="url(#marsGradL)">
+        <animateMotion dur="20s" begin="-12.5s" repeatCount="indefinite" path="M 94 0 A 94 25 0 0 1 -94 0 A 94 25 0 0 1 94 0"/>
+        <animate attributeName="r" values="3.0;3.7;3.0;2.2;3.0" keyTimes="0;0.25;0.5;0.75;1" dur="20s" begin="-12.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.92;1;0.92;0.5;0.92" keyTimes="0;0.25;0.5;0.75;1" dur="20s" begin="-12.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- 5. Jupiter -->
+      <g>
+        <animateMotion dur="30s" begin="-21s" repeatCount="indefinite" path="M 150 0 A 150 40 0 0 1 -150 0 A 150 40 0 0 1 150 0"/>
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="1;1.22;1;0.76;1" keyTimes="0;0.25;0.5;0.75;1" dur="30s" begin="-21s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.95;1;0.95;0.58;0.95" keyTimes="0;0.25;0.5;0.75;1" dur="30s" begin="-21s" repeatCount="indefinite"/>
+          <circle r="8.2" fill="url(#jupiterBandsL)"/>
+          <circle r="8.2" fill="url(#planetShadeL)"/>
+        </g>
+      </g>
+
+      <!-- 6. Saturn + Rings -->
+      <g>
+        <animateMotion dur="40s" begin="-8s" repeatCount="indefinite" path="M 196 0 A 196 53 0 0 1 -196 0 A 196 53 0 0 1 196 0"/>
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="1;1.22;1;0.75;1" keyTimes="0;0.25;0.5;0.75;1" dur="40s" begin="-8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.95;1;0.95;0.55;0.95" keyTimes="0;0.25;0.5;0.75;1" dur="40s" begin="-8s" repeatCount="indefinite"/>
+          <g transform="rotate(18)">
+            <path d="M -14.5 0 A 14.5 4.2 0 0 1 14.5 0" stroke="#B49A6C" stroke-width="2.1" stroke-opacity="0.72" fill="none"/>
+            <path d="M -11.2 0 A 11.2 3.1 0 0 1 11.2 0" stroke="#8C734B" stroke-width="1" stroke-opacity="0.65" fill="none"/>
+          </g>
+          <circle r="6.6" fill="url(#saturnGradL)"/>
+          <g transform="rotate(18)">
+            <path d="M 14.5 0 A 14.5 4.2 0 0 1 -14.5 0" stroke="#C8AF82" stroke-width="2.2" stroke-opacity="0.92" fill="none"/>
+            <path d="M 11.2 0 A 11.2 3.1 0 0 1 -11.2 0" stroke="#9B8156" stroke-width="1" stroke-opacity="0.82" fill="none"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 7. Uranus + Ring -->
+      <g>
+        <animateMotion dur="52s" begin="-34s" repeatCount="indefinite" path="M 234 0 A 234 63 0 0 1 -234 0 A 234 63 0 0 1 234 0"/>
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="1;1.2;1;0.75;1" keyTimes="0;0.25;0.5;0.75;1" dur="52s" begin="-34s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.92;1;0.92;0.52;0.92" keyTimes="0;0.25;0.5;0.75;1" dur="52s" begin="-34s" repeatCount="indefinite"/>
+          <ellipse cx="0" cy="0" rx="2.4" ry="7.6" transform="rotate(12)" stroke="#0891B2" stroke-opacity="0.45" stroke-width="0.9" fill="none"/>
+          <circle r="4.6" fill="url(#uranusGradL)"/>
+        </g>
+      </g>
+
+      <!-- 8. Neptune -->
+      <circle r="4.4" fill="url(#neptuneGradL)">
+        <animateMotion dur="66s" begin="-14s" repeatCount="indefinite" path="M 268 0 A 268 72 0 0 1 -268 0 A 268 72 0 0 1 268 0"/>
+        <animate attributeName="r" values="4.4;5.4;4.4;3.2;4.4" keyTimes="0;0.25;0.5;0.75;1" dur="66s" begin="-14s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.92;1;0.92;0.5;0.92" keyTimes="0;0.25;0.5;0.75;1" dur="66s" begin="-14s" repeatCount="indefinite"/>
+      </circle>
+
     </g>
 
-    <!-- Minimalist label near aphelion node -->
-    <text x="172" y="-66" text-anchor="middle" fill="#71717A" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="2">APHELION</text>
+    <!-- Minimalist Aphelion label -->
+    <text x="278" y="-68" text-anchor="middle" fill="#71717A" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9" letter-spacing="2">APHELION</text>
   </g>
 </svg>
