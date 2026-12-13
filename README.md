@@ -42,3 +42,5 @@ Building LLM infrastructure, small-model verification gates, and low-level ML sy
 | **Systems & GPU** | Rust, C++, CUDA, Linux, Docker |
 | **ML & Data** | Python, PyTorch, QLoRA, scikit-learn, LightGBM, NumPy, Pandas |
 | **Web & APIs** | TypeScript, Next.js, FastAPI, Node.js, SQL |
+
+Daily check-in: 13 Desember 2026 — streak dijaga otomatis oleh Muse atas instruksi P.
